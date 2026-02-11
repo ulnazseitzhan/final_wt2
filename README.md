@@ -1,4 +1,4 @@
-Laptop Store — Endterm Project (NoSQL)
+Laptop Store — Final WT2
 📌 Project Overview
 
 Laptop Store is a full-stack web application that simulates an online laptop shop.
