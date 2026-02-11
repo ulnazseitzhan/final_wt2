@@ -3,7 +3,18 @@ import React from "react";
 export default function LaptopCard({ laptop, onAddToCart, canAdd }) {
   return (
     <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col">
-      <div className="text-sm text-slate-500">{laptop.brand}</div>
+      {laptop.imageUrl && (
+        <img
+          src={laptop.imageUrl}
+          alt={laptop.name}
+          className="w-full h-44 object-cover rounded-2xl border border-slate-200"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+        />
+      )}
+
+      <div className="mt-4 text-sm text-slate-500">{laptop.brand}</div>
 
       <div className="mt-1 font-semibold text-lg">{laptop.name}</div>
 
@@ -27,7 +38,9 @@ export default function LaptopCard({ laptop, onAddToCart, canAdd }) {
             {laptop.stock <= 0 ? "Out of stock" : "Add to cart"}
           </button>
         ) : (
-          <div className="text-sm text-slate-500">Login to add items to cart.</div>
+          <div className="text-sm text-slate-500">
+            Login to add items to cart.
+          </div>
         )}
       </div>
     </div>
